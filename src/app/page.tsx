@@ -160,7 +160,7 @@ export default function Home() {
 
       <Section padding={6} id="hero">
         <Grid columns={{ minWidth: 280, max: 2 }} gap={6} align="start">
-          <VStack gap={6}>
+          <div className="hero-left-col">
             <VStack gap={3}>
               <Text type="supporting" color="secondary">INDIA FINANCIAL CLARITY / OPEN SOURCE</Text>
               <Heading level={1} type="display-1"><Text as="span" type="inherit" color="primary">Estimate beyond </Text><Text as="span" type="inherit" color="accent">guesswork.</Text></Heading>
@@ -180,7 +180,7 @@ export default function Home() {
                 <span className="hero-trust-mark" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3Z" stroke="currentColor" strokeWidth="1.6"/><path d="m9 12 2 2 4-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </span>
-                <div>
+                <div className="hero-trust-copy">
                   <Text type="label" color="primary">100% Private</Text>
                   <Text type="supporting" color="secondary">Calculations run locally in your browser.</Text>
                 </div>
@@ -189,7 +189,7 @@ export default function Home() {
                 <span className="hero-trust-mark" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15" rx="2.5" stroke="currentColor" strokeWidth="1.6"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
                 </span>
-                <div>
+                <div className="hero-trust-copy">
                   <Text type="label" color="primary">FY 2025-26 Ready</Text>
                   <Text type="supporting" color="secondary">Updated Union Budget 2025 tax slabs.</Text>
                 </div>
@@ -198,13 +198,14 @@ export default function Home() {
                 <span className="hero-trust-mark" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13 7l-2 10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </span>
-                <div>
+                <div className="hero-trust-copy">
                   <Text type="label" color="primary">Open Source</Text>
                   <Text type="supporting" color="secondary">Transparent formulas, zero sign-up required.</Text>
                 </div>
               </div>
             </div>
-          </VStack>
+            <p className="hero-signature">For you, for us, by <span className="hero-signature-name">Samarth</span>.</p>
+          </div>
           <VStack gap={4}>
             <Card padding={4}>
               <VStack gap={4}>
