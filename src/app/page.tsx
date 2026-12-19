@@ -22,7 +22,7 @@ import { calculateSIP, type SIPInput } from "@/lib/calculations/investment";
 import { calculateLoan, type LoanInput } from "@/lib/calculations/loan";
 import { calculateRetirement, type RetirementInput } from "@/lib/calculations/retirement";
 import { calculateBudget, DEFAULT_BUDGET, type BudgetItem } from "@/lib/calculations/budget";
-import { downloadCsv, inr, inrCompact, pct } from "@/lib/format";
+import { downloadCsv, inr, inrAxis, inrCompact, pct } from "@/lib/format";
 import { GrowthFigure } from "@/components/growth-figure-host";
 import { SafeRender } from "@/components/safe-render";
 import SiteFooter from "@/components/site-footer";
@@ -170,11 +170,11 @@ export default function Home() {
               <Button label="Start Estimating" variant="primary" onClick={() => { setTab("tax"); scrollToId("calculator"); }} />
               <HStack gap={2} vAlign="center"><IconButton icon={<Icon icon="arrowDown" />} label="How it works" variant="secondary" onClick={() => scrollToId("how-it-works")} /><Text type="label" color="secondary">How it works</Text></HStack>
             </HStack>
-            <Grid columns={{ minWidth: 130, max: 3 }} gap={4}>
+            <div className="hero-metrics" aria-label="Key preview metrics">
               <Metric label="Tax due (preview)" value={inrCompact(taxResult.totalTax)} tone="accent" note={taxResult.fyLabel} />
               <Metric label="SIP value (15y)" value={inrCompact(sipResult.maturityValue)} note="Projection, not guarantee" />
               <Metric label="Savings rate" value={pct(budgetResult.savingsRate)} note={budgetResult.savings >= 0 ? "Surplus" : "Deficit"} />
-            </Grid>
+            </div>
             <div className="hero-trust-strip" aria-label="ArthSutra trust highlights">
               <div className="hero-trust-item">
                 <span className="hero-trust-mark" aria-hidden="true">
@@ -256,12 +256,14 @@ export default function Home() {
             </VStack>
             <Button label="Export CSV" variant="secondary" onClick={exportActiveCsv} />
           </HStack>
-          <div className="calc-tabs" role="tablist" aria-label="Calculator type">
-            {TABS.map((t) => (
-              <div key={t.id} className="calc-tab-item" role="presentation">
-                <Button label={t.label} size="sm" variant={tab === t.id ? "primary" : "secondary"} onClick={() => setTab(t.id)} aria-pressed={tab === t.id} />
-              </div>
-            ))}
+          <div className="calc-tabs-wrap">
+            <div className="calc-tabs" role="tablist" aria-label="Calculator type">
+              {TABS.map((t) => (
+                <div key={t.id} className="calc-tab-item" role="presentation">
+                  <Button label={t.label} size="sm" variant={tab === t.id ? "primary" : "secondary"} onClick={() => setTab(t.id)} aria-pressed={tab === t.id} />
+                </div>
+              ))}
+            </div>
           </div>
           <Text type="supporting" color="secondary">{TABS.find((t)=>t.id===tab)?.hint}</Text>
 
@@ -321,10 +323,10 @@ export default function Home() {
                   <InfoRow label="Recommended" value={`${recommendedRegime} (saves ${inr(regimeSavings)})`} />
                   <VStack gap={0} maxWidth="100%">
                     <div style={{ width: "100%", minWidth: 0, height: "clamp(220px, 38dvh, 300px)", minHeight: 220, position: "relative" }}><SafeRender name="Chart" fallback={<div style={{minHeight:220,display:"grid",placeItems:"center",border:"1px solid #B8BBBE",color:"#55585B",padding:16,textAlign:"center"}}>Chart unavailable on this device.</div>}><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={220}>
-                      <BarChart data={[{name:"New", tax:Math.max(0,taxCompareNew.totalTax), takeHome:Math.max(0,taxCompareNew.grossIncome-taxCompareNew.totalTax)},{name:"Old", tax:Math.max(0,taxCompareOld.totalTax), takeHome:Math.max(0,taxCompareOld.grossIncome-taxCompareOld.totalTax)}]}>
+                      <BarChart data={[{name:"New", tax:Math.max(0,taxCompareNew.totalTax), takeHome:Math.max(0,taxCompareNew.grossIncome-taxCompareNew.totalTax)},{name:"Old", tax:Math.max(0,taxCompareOld.totalTax), takeHome:Math.max(0,taxCompareOld.grossIncome-taxCompareOld.totalTax)}]} margin={{ top: 8, right: 8, left: 4, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke={CHART.grid} />
                         <XAxis dataKey="name" />
-                        <YAxis tickFormatter={(v)=>inrCompact(Number(v))} />
+                        <YAxis width={52} tickMargin={4} tickFormatter={(v)=>inrAxis(Number(v))} />
                         <Tooltip
                           formatter={(v)=>inr(Number(v ?? 0))}
                           contentStyle={{ background: "#18181b", border: "1px solid #3f3f46", borderRadius: 8, color: "#F4F4F5" }}

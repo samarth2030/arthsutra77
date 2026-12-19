@@ -21,6 +21,29 @@ export function inrCompact(amount: number) {
   return inr(amount);
 }
 
+export function inrAxis(amount: number) {
+  const safe = Number.isFinite(amount) ? amount : 0;
+  const abs = Math.abs(safe);
+  const sign = safe < 0 ? "-" : "";
+  if (abs === 0) return "₹0";
+  if (abs >= 10000000) {
+    const cr = abs / 10000000;
+    const decimals = cr >= 10 ? 0 : 1;
+    return `${sign}₹${parseFloat(cr.toFixed(decimals))}Cr`;
+  }
+  if (abs >= 100000) {
+    const l = abs / 100000;
+    const decimals = l >= 10 ? 0 : 1;
+    return `${sign}₹${parseFloat(l.toFixed(decimals))}L`;
+  }
+  if (abs >= 1000) {
+    const k = abs / 1000;
+    const decimals = k >= 10 ? 0 : 1;
+    return `${sign}₹${parseFloat(k.toFixed(decimals))}k`;
+  }
+  return `${sign}₹${Math.round(abs)}`;
+}
+
 export function pct(value: number, digits = 1) {
   const safe = Number.isFinite(value) ? value : 0;
   return `${safe.toFixed(digits)}%`;

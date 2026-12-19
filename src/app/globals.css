@@ -187,3 +187,33 @@ button:focus-visible {
     height: 28px;
   }
 }
+
+.calc-tabs-wrap { position: relative; max-width: 100%; }
+@media (max-width: 768px) {
+  .calc-tabs-wrap::after {
+    content: \"\";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 4px;
+    width: 28px;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(213,214,215,0), rgba(213,214,215,0.96));
+  }
+  .calc-tabs { gap: 6px !important; padding: 2px 28px 6px 2px !important; scroll-padding-right: 28px; }
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.hero-metrics > * { min-width: 0; }
+@media (max-width: 640px) {
+  .hero-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
+  .hero-metrics .astryx-text { overflow-wrap: anywhere; }
+}
+@media (max-width: 420px) {
+  .hero-metrics { gap: 8px 10px; }
+}
