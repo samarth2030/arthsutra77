@@ -59,7 +59,7 @@ export default function RootLayout({
         <Providers>{children}</Providers>
         <CookieBanner />
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-VJ9RGRHBYE"
+          src="https://www.googletagmanager.com/gtag/js?id=G-Z74WD43JKX"
           strategy="afterInteractive"
         />
         <Script id="ga4-init" strategy="afterInteractive">
@@ -67,7 +67,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-VJ9RGRHBYE');
+            gtag('config', 'G-Z74WD43JKX');
           `}
         </Script>
       </body>
