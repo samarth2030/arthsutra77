@@ -1,4 +1,5 @@
 ﻿import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Providers } from "./providers";
 import CookieBanner from "@/components/CookieBanner";
 import { SITE_URL, SITE_NAME, SITE_DEFAULT_DESCRIPTION } from "@/lib/site";
@@ -57,6 +58,18 @@ export default function RootLayout({
         <a className="skip-link" href="#calculator">Skip to calculator</a>
         <Providers>{children}</Providers>
         <CookieBanner />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-VJ9RGRHBYE"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-VJ9RGRHBYE');
+          `}
+        </Script>
       </body>
     </html>
   );
