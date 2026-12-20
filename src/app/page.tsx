@@ -600,7 +600,7 @@ export default function Home() {
           <Heading level={2}>Built in the open.</Heading>
           <Text type="body" color="secondary">ArthSutra is an open project. Review the code, assumptions, and calculations.</Text>
           <HStack gap={2} wrap="wrap">
-            <Button label="View on GitHub" variant="primary" onClick={() => { if (typeof window !== "undefined") window.open("https://github.com/samarth2030/arthsutra-part1", "_blank", "noopener,noreferrer"); }} />
+            <Button label="View on GitHub" variant="primary" onClick={() => { if (typeof window !== "undefined") window.open("https://github.com/samarth2030/arthsutra77", "_blank", "noopener,noreferrer"); }} />
             <Button label="Back to calculator" variant="secondary" onClick={() => scrollToId("calculator")} />
           </HStack>
         </VStack></Card>

@@ -26,8 +26,8 @@ export default function ContactPage() {
       <LegalSection title="GitHub issues">
         <p style={{ marginTop: 0, marginBottom: 0 }}>
           Found a bug or want to suggest an improvement? Open an issue on GitHub:{" "}
-          <a href="https://github.com/samarth2030/arthsutra-part1/issues" target="_blank" rel="noopener noreferrer" style={legalLinkStyle}>
-            github.com/samarth2030/arthsutra-part1/issues
+          <a href="https://github.com/samarth2030/arthsutra77/issues" target="_blank" rel="noopener noreferrer" style={legalLinkStyle}>
+            github.com/samarth2030/arthsutra77/issues
           </a>.
         </p>
       </LegalSection>
@@ -44,3 +44,4 @@ export default function ContactPage() {
     </LegalPageShell>
   );
 }
+

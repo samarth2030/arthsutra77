@@ -44,8 +44,8 @@ export default function TermsPage() {
       <LegalSection title="4. Open-source and “as is” (no warranties)">
         <p style={{ marginTop: 0 }}>
           ArthSutra is an open-source project. You can review the source code and calculations on GitHub:{" "}
-          <a href="https://github.com/samarth2030/arthsutra-part1" target="_blank" rel="noopener noreferrer" style={legalLinkStyle}>
-            github.com/samarth2030/arthsutra-part1
+          <a href="https://github.com/samarth2030/arthsutra77" target="_blank" rel="noopener noreferrer" style={legalLinkStyle}>
+            github.com/samarth2030/arthsutra77
           </a>.
         </p>
         <p style={{ marginBottom: 0 }}>
@@ -81,3 +81,4 @@ export default function TermsPage() {
     </LegalPageShell>
   );
 }
+

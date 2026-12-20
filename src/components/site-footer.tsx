@@ -28,7 +28,7 @@ export default function SiteFooter() {
               <Link href="/privacy" style={linkStyle} className="footer-link">Privacy Policy</Link>
               <Link href="/terms" style={linkStyle} className="footer-link">Terms</Link>
               <Link href="/cookies" style={linkStyle} className="footer-link">Cookie Policy</Link>
-              <a href="https://github.com/samarth2030/arthsutra-part1" target="_blank" rel="noopener noreferrer" style={linkStyle} className="footer-link">GitHub</a>
+              <a href="https://github.com/samarth2030/arthsutra77" target="_blank" rel="noopener noreferrer" style={linkStyle} className="footer-link">ArthSutra GitHub</a>
               <Button
                 label="Cookie Preferences"
                 variant="ghost"

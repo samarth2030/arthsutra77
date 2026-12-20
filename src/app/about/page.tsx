@@ -41,8 +41,8 @@ export default function AboutPage() {
           <li><strong>Transparency:</strong> Formulas and assumptions are shown so you can understand how results are calculated.</li>
           <li><strong>Privacy-first:</strong> Calculations run in your browser. ArthSutra does not collect or store your financial calculator inputs on a server.</li>
           <li><strong>Open source:</strong> The code is public for review and improvement at{" "}
-            <a href="https://github.com/samarth2030/arthsutra-part1" target="_blank" rel="noopener noreferrer" style={legalLinkStyle}>
-              github.com/samarth2030/arthsutra-part1
+            <a href="https://github.com/samarth2030/arthsutra77" target="_blank" rel="noopener noreferrer" style={legalLinkStyle}>
+              github.com/samarth2030/arthsutra77
             </a>.
           </li>
         </ul>
@@ -57,3 +57,4 @@ export default function AboutPage() {
     </LegalPageShell>
   );
 }
+
