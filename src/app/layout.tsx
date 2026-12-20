@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ArthSutra — Free Indian Income Tax, SIP, Loan & Retirement Calculators",
+    default: "ArthSutra: Free Income Tax (FY 2025-26), SIP & EMI Calculator",
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DEFAULT_DESCRIPTION,
