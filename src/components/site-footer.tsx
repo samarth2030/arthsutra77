@@ -22,6 +22,7 @@ export default function SiteFooter() {
           </VStack>
           <nav aria-label="Footer links">
             <HStack gap={3} vAlign="center" wrap="wrap">
+              <Link href="/calculators/fy-2025-26-tax-regime-comparison" style={linkStyle} className="footer-link">FY 2025-26 tax comparison</Link>
               <Link href="/about" style={linkStyle} className="footer-link">About</Link>
               <Link href="/contact" style={linkStyle} className="footer-link">Contact</Link>
               <Link href="/privacy" style={linkStyle} className="footer-link">Privacy Policy</Link>
